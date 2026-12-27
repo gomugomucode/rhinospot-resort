@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {bookingSchema,eventSchema,parseStay,whatsappUrl,bookingMessage,isDate} from "../src/lib/booking.ts";
+const valid={name:"Test Guest",phone:"+977 9800000000",email:"",checkIn:"2099-04-10",checkOut:"2099-04-12",adults:2,children:0,accommodation:"Lodge" as const,safari:"Yes" as const,requests:"Window view & quiet room"};
+test("valid booking data",()=>assert.equal(bookingSchema.safeParse(valid).success,true));
+test("reject impossible, past and reversed dates",()=>{assert.equal(isDate("2026-02-30"),false);for(const v of [{checkIn:"2020-01-01"},{checkOut:valid.checkIn},{checkOut:"2099-04-09"}])assert.equal(bookingSchema.safeParse({...valid,...v}).success,false)});
+test("reject zero adults, invalid phone and malicious enum",()=>{for(const v of [{adults:0},{phone:"abc123"},{accommodation:"invented"}])assert.equal(bookingSchema.safeParse({...valid,...v}).success,false)});
+test("prefill only valid dates and guest values",()=>{assert.deepEqual(parseStay({checkIn:valid.checkIn,checkOut:valid.checkOut,adults:"2",children:"0"}),{checkIn:valid.checkIn,checkOut:valid.checkOut,adults:2,children:0});assert.deepEqual(parseStay({checkIn:"invalid"}),{})});
+test("WhatsApp destination and URL encoding",()=>{const u=new URL(whatsappUrl(bookingMessage(valid)));assert.equal(u.hostname,"wa.me");assert.equal(u.pathname,"/9779845716181");assert.match(u.searchParams.get("text")||"",/Window view & quiet room/)});
+test("events reject invalid date and guest count",()=>assert.equal(eventSchema.safeParse({name:"Test Guest",phone:"9800000000",event:"Private party",date:"2020-01-01",guests:0,requests:""}).success,false));
