@@ -259,3 +259,86 @@ p{max-width:75ch}
   .quick-booking button{width:100%}
 }
 
+
+/* Responsive QA: comfortable reading, controls and enquiry layouts at every width. */
+.btn,.text-link{max-width:100%;overflow-wrap:anywhere}
+.btn svg,.text-link svg,.hero-rating svg,.hero-text-link svg{flex-shrink:0}
+.contact-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:start}
+.contact-map-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
+.contact-map-grid>*{min-width:0}
+.contact-form-note{margin-top:15px;color:var(--muted);font-size:13px}
+.contact-item>div{min-width:0}
+.form-grid input[aria-invalid=true],.form-grid textarea[aria-invalid=true],.form-grid select[aria-invalid=true]{border-color:#9c3b31}
+.form-grid label,.reel-card,.card-copy,.values-grid article{min-width:0;overflow-wrap:anywhere}
+.gallery-label{overflow-wrap:anywhere}
+.lightbox{max-height:95dvh;overflow:auto}
+.site-header:has(.mobile-nav)~.floating-whatsapp{display:none}
+@media(max-width:1100px){
+  .desktop-nav,.header-book{display:none}
+  .menu-toggle{display:grid;place-items:center;background:none;color:var(--forest);border:0;width:46px;height:46px;flex-shrink:0}
+  .header-inner{height:74px}
+  .mobile-nav{display:flex;flex-direction:column;padding:8px 22px 25px;border-top:1px solid var(--line);max-height:calc(100dvh - 74px);overflow:auto}
+  .mobile-nav>a:not(.btn){display:flex;align-items:center;justify-content:space-between;padding:12px 6px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;min-height:44px}
+  .mobile-nav>a[aria-current=page]{color:var(--clay)}
+  .mobile-nav .btn{margin-top:15px}
+  .contact-grid,.contact-map-grid{gap:30px}
+  .page-hero h1{font-size:clamp(3.4rem,5.7vw,5.8rem)}
+}
+@media(min-width:761px) and (max-width:1000px){
+  .cards-grid:not(.two),.values-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .page-hero-grid,.story,.story.reverse,.intro-grid,.signature-grid,.location-panel,.booking-grid,.contact-grid,.contact-map-grid{grid-template-columns:1fr;gap:28px}
+  .page-hero h1{font-size:clamp(3.3rem,8vw,5.8rem);max-width:17ch}
+  .page-hero-photo{min-height:0;aspect-ratio:16/10}
+  .story.reverse .story-photo{order:0}
+  .story-photo{aspect-ratio:16/11}
+  .signature-collage{max-width:660px;width:100%;margin-inline:auto;min-height:0}
+  .booking-grid .booking-aside{max-width:100%}
+  .location-photo{aspect-ratio:16/10}
+  .form-panel{padding:28px}
+  .contact-map-grid .map-panel{aspect-ratio:16/10}
+}
+@media(max-width:760px){
+  .header-inner{height:67px}
+  .mobile-nav{max-height:calc(100dvh - 67px)}
+  .page-hero h1{font-size:clamp(3rem,10vw,4.6rem);line-height:.98}
+  .page-hero-photo,.story-photo{aspect-ratio:4/3}
+  .form-panel{padding:21px}
+  .form-grid input,.form-grid select,.form-grid textarea{font-size:16px}
+  .contact-form>.btn,.form-panel>.btn{width:100%}
+  .gallery-filters button{min-height:44px}
+  .lightbox-inner{grid-template-columns:1fr 1fr;gap:12px;padding:54px 8px 12px}
+  .lightbox-photo{grid-column:1/-1;grid-row:1;min-width:0}
+  .lightbox-photo img{max-height:60dvh}
+  .lightbox-prev,.lightbox-next{grid-row:2;justify-self:center}
+  .lightbox-close,.lightbox-prev,.lightbox-next{width:44px;height:44px}
+  .floating-whatsapp{bottom:max(13px,env(safe-area-inset-bottom));right:max(13px,env(safe-area-inset-right));min-width:46px;min-height:46px}
+  .contact-map-grid .map-panel{aspect-ratio:4/3}
+  .maps-photo a{display:inline;text-decoration:underline}
+  .maps-photo a svg{display:inline}
+}
+@media(max-width:480px){
+  .hero-content h1{font-size:clamp(3.3rem,11.5vw,4rem)}
+  .hero-content .eyebrow{letter-spacing:.09em}
+  .hero-rating{flex-wrap:wrap}
+  .pillars-grid,.values-grid,.values-grid.three,.reel-grid,.form-grid,.quick-booking{grid-template-columns:1fr}
+  .pillar{min-height:300px}
+  .pillar>div:last-child{left:20px;right:20px;bottom:20px}
+  .pillar p{font-size:14px}
+  .reel-card h3{font-size:30px}
+  .reel-card p{font-size:14px}
+  .reel-card .text-link{font-size:13px}
+  .reel-image .picture{aspect-ratio:4/3}
+  .form-panel{padding:18px}
+  .form-grid{gap:16px}
+  .location-panel{padding:20px}
+  .contact-socials{gap:12px}
+  .contact-socials a{min-height:44px}
+  .gallery-label{font-size:12px}
+  .booking-header h1{font-size:3.5rem}
+}
+@media(max-width:1100px){
+  .gallery-filters button{min-height:44px}
+  .lightbox-close,.lightbox-prev,.lightbox-next{min-width:44px;min-height:44px}
+}
