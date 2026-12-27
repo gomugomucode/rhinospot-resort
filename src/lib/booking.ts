@@ -39,6 +39,9 @@ export type Booking=z.infer<typeof bookingSchema>;
 export type Stay=z.infer<typeof staySchema>;
 export type EventEnquiry=z.infer<typeof eventSchema>;
 export function whatsappUrl(message:string):string {return "https://wa.me/9779845716181?text="+encodeURIComponent(message);}
+export function stayMessage(v:Stay):string {
+  return ["Hello Rhino Spot Resort! I would like to enquire about a stay.","Check-in: "+v.checkIn,"Check-out: "+v.checkOut,"Adults: "+v.adults,"Children: "+v.children,"Please confirm availability and rates. Thank you!"].join("\n");
+}
 export function bookingMessage(v:Booking):string {
   return ["Hello Rhino Spot Resort! I would like to enquire about a stay.","Name: "+v.name,"Phone: "+v.phone,v.email?"Email: "+v.email:null,"Check-in: "+v.checkIn,"Check-out: "+v.checkOut,"Adults: "+v.adults,"Children: "+v.children,"Accommodation: "+v.accommodation,"Safari: "+v.safari,v.requests?"Requests: "+v.requests:null,"Please confirm availability and rates. Thank you!"].filter(Boolean).join("\n");
 }
