@@ -1,0 +1,94 @@
+[
+  {
+    "path": "public/media/hero.webp",
+    "source": "https://www.facebook.com/photo/?fbid=430300982530664",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/logo.webp",
+    "source": "https://www.facebook.com/photo/?fbid=430466825847413",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/machan-night.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=1032845642276192&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/rhino.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=1008410068053083&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/rhino-river.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=1008409931386430&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/room.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=938931908334233&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/room-twin.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=938931855000905&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/restaurant.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=936361371924620&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/local-meal.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=858397563054335&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/celebration.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=857661353127956&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/noodles.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=936361455257945&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/property.webp",
+    "source": "https://www.facebook.com/photo.php?fbid=938931808334243&set=pb.100066522970318.-2207520000&type=3",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "sourcePlatform": "Facebook official page",
+    "transformation": "Optimized WebP; no AI or content changes"
+  },
+  {
+    "path": "public/media/maps-exterior.webp",
+    "source": "https://www.google.com/maps/search/?api=1&query=27.6660902%2C84.2305278",
+    "originalImage": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Oi-NLTQazxMkH-FgSroS40FVKBw7n_jhTa78IEZElsvM_GJIeq2MwI7WF-3nl1gHfASyrEf-69m0KRWfraWUZArzubQGf7WK_k2Gd-j7pnxQeyE15rqTBP7oOO6Vc440m_9CUtKyIzBxo=w203-h270-k-no",
+    "sourcePlatform": "Google Maps owner-uploaded image",
+    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
+    "transformation": "202 × 270 thumbnail optimized as WebP; no AI or content changes"
+  }
+]
