@@ -35,6 +35,18 @@ export const eventSchema=z.object({
   guests:guests(1),
   requests:z.string().trim().max(500),
 });
+export const contactTopics=["General enquiry","Accommodation & booking","Safari & experiences","Dining & events","Other"] as const;
+export const contactSchema=z.object({
+  name:z.string().trim().min(2,"Enter your name").max(80,"Use 80 characters or fewer"),
+  phone:z.string().trim().pipe(z.union([z.literal(""),phoneField])),
+  email:z.string().trim().max(254).pipe(z.union([z.literal(""),z.email("Enter a valid email")])),
+  topic:z.enum(contactTopics),
+  message:z.string().trim().min(3,"Enter your message").max(500,"Use 500 characters or fewer"),
+});
+export type ContactEnquiry=z.infer<typeof contactSchema>;
+export function contactMessage(v:ContactEnquiry):string {
+  return ["Hello Rhino Spot Resort! I have an enquiry.","Name: "+v.name,"Topic: "+v.topic,v.phone?"Phone: "+v.phone:null,v.email?"Email: "+v.email:null,"Message:",v.message,"Thank you!"].filter(Boolean).join("\n");
+}
 export type Booking=z.infer<typeof bookingSchema>;
 export type Stay=z.infer<typeof staySchema>;
 export type EventEnquiry=z.infer<typeof eventSchema>;
