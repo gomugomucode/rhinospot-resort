@@ -1,4 +1,4 @@
 import {pageMeta} from "@/lib/seo";
 import {business} from "@/data/site";
-export const metadata=pageMeta("Privacy policy","Information about how booking enquiries and external links work on this website.","/privacy-policy");
+export const metadata=pageMeta("/privacy-policy");
 export default function Privacy(){return <section className="section"><div className="container legal"><h1>Privacy policy</h1><p>This website provides information about Rhino Spot Resort and helps visitors create enquiry messages.</p><h2>Enquiry information</h2><p>Information entered into booking or event forms is used in your browser to prepare a WhatsApp message. The website does not save or send the information to a resort database. When you open WhatsApp and choose to send the message, WhatsApp and the resort receive the information you provide.</p><h2>External services</h2><p>Links to Facebook, Instagram, TikTok, WhatsApp and Google Maps open third-party services subject to their own privacy policies. The embedded map is loaded only when requested.</p><h2>Contact</h2><p>For privacy-related questions, contact <a href={"mailto:"+business.email}>{business.email}</a>.</p></div></section>}

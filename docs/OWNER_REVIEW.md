@@ -20,7 +20,7 @@
 - Confirm privacy notice and public media selection.
 
 ## Deployment
-- Review on protected preview; do not merge or launch without approval.
-- SITE_INDEXABLE defaults to 0; SITE_URL is optional for review. After approval, use approved HTTPS URL and set SITE_INDEXABLE=1.
+- Production deployment and indexing were explicitly approved by the requester on 2026-12-27. Continue reviewing future changes on protected previews.
+- Vercel production builds are now indexable by default using https://rhinospot-resort.vercel.app/. Preview and local builds stay non-indexable; SITE_INDEXABLE=0 pauses indexing. SITE_URL may override the canonical origin only when a new HTTPS domain is verified.
 - Confirm contact methods and WhatsApp delivery through manual user-initiated test.
 - Submit verified site domain to Search Console only after approved launch.

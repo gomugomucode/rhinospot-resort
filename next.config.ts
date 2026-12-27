@@ -1,7 +1,5 @@
 import type { NextConfig } from "next";
-function indexingAllowed() {
-  try { return process.env.SITE_INDEXABLE === "1" && new URL(process.env.SITE_URL ?? "").protocol === "https:"; } catch { return false; }
-}
+import { indexingConfig } from "./src/lib/indexing";
 const config: NextConfig = {
   poweredByHeader: false,
   async headers() {
@@ -10,7 +8,7 @@ const config: NextConfig = {
       {key:"Referrer-Policy",value:"strict-origin-when-cross-origin"},
       {key:"X-Frame-Options",value:"DENY"},
       {key:"Permissions-Policy",value:"camera=(), microphone=(), geolocation=()"},
-      ...(indexingAllowed() ? [] : [{key:"X-Robots-Tag",value:"noindex, nofollow"}])
+      ...(indexingConfig.indexable ? [] : [{key:"X-Robots-Tag",value:"noindex, nofollow"}])
     ]}];
   },
   images:{formats:["image/avif","image/webp"]}
