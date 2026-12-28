@@ -21,9 +21,9 @@ export const navigation = [
   {href:"/events",label:"Events"},{href:"/packages",label:"Packages"},{href:"/gallery",label:"Gallery"},{href:"/contact",label:"Contact"}
 ] as const;
 export const photos = [
-  {id:"hero",category:"Resort",title:"The signature machan towers",alt:"Four elevated thatched-roof observation towers at Rhino Spot Resort",width:720,height:540},
-  {id:"property",category:"Resort",title:"A view of our property",alt:"Resort entrance area, observation towers and brick cottages",width:1600,height:1067},
+  {id:"property",category:"Resort",title:"The machan towers and resort grounds",alt:"Resort entrance area, observation towers and brick cottages",width:1600,height:1067},
   {id:"machan-night",category:"Machan",title:"Machan towers at dusk",alt:"Thatched observation towers beside a lit garden path at dusk",width:1280,height:1600},
+  {id:"maps-exterior",category:"Resort",title:"Restaurant exterior at night",alt:"Resort restaurant exterior illuminated in blue at night",width:1200,height:1600},
   {id:"rhino",category:"Wildlife",title:"One-horned rhinoceros",alt:"A one-horned rhinoceros grazing in green vegetation",width:1200,height:1600},
   {id:"rhino-river",category:"Wildlife",title:"By the water",alt:"Rhinoceros in the water near a grassy riverbank",width:1200,height:1600},
   {id:"room",category:"Accommodation",title:"Guest accommodation",alt:"Guest room with teal walls, a bed and folded towels",width:1600,height:1200},
@@ -37,10 +37,10 @@ export type Photo = typeof photos[number];
 export type PhotoId=Photo["id"];
 export function photo(id:PhotoId):Photo { return photos.find(p=>p.id===id)!; }
 export const reels = [
-  {title:"From the machan",description:"A tiger sighting filmed from the resort’s observation tower.",url:"https://www.facebook.com/reel/1629845048093385/",photo:"hero" as PhotoId},
+  {title:"From the machan",description:"A tiger sighting filmed from the resort’s observation tower.",url:"https://www.facebook.com/reel/1629845048093385/",photo:"property" as PhotoId},
   {title:"National park safari",description:"Footage from the national park safari.",url:"https://www.facebook.com/reel/2187358701714457/",photo:"rhino" as PhotoId},
   {title:"Campfire evenings",description:"An evening campfire at the resort.",url:"https://www.facebook.com/reel/2684362521992692/",photo:"machan-night" as PhotoId},
-  {title:"Outdoor at Rhino Spot",description:"A view of the resort grounds.",url:"https://www.facebook.com/reel/1880294806432938/",photo:"property" as PhotoId},
+  {title:"Outdoor at Rhino Spot",description:"A view of the resort grounds.",url:"https://www.facebook.com/reel/1880294806432938/",photo:"maps-exterior" as PhotoId},
 ];
 export const pillars = [
   {title:"Lodge & villas",description:"Guest rooms and direct enquiries for your stay.",href:"/stay",image:"room-twin" as PhotoId,action:"View rooms"},

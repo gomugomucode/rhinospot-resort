@@ -6,8 +6,8 @@
 - Official reels: https://www.facebook.com/RhinoSpotResort/reels/
 - Maps: https://www.google.com/maps/search/?api=1&query=27.6660902%2C84.2305278
 - Owner permission for the official logo/photos/videos and relevant Maps photos confirmed by requester on 2026-12-27.
-- 13 WebP assets (12 photographs and the official logo). See media-manifest.json for individual sources.
-- Google Maps owner-uploaded night scenery and restaurant exterior were inspected. An owner-uploaded exterior thumbnail was retrieved and used at small size on the contact page.
+- 12 WebP assets (11 photographs and the official logo). See media-manifest.json for individual sources.
+- Google Maps owner-uploaded night scenery and restaurant exterior were inspected. The owner-uploaded exterior was upgraded from a thumbnail to a 1200 × 1600 rendition and is used on the contact page and in the gallery. The softer 720 × 540 Facebook cover was retired from active use, and the existing higher-resolution official Facebook dusk photograph is now the hero.
 - Official video URLs are linked, not re-hosted. Request authorized original silent/video-only clips before installing a local hero video.
 - Confirm rights to images that include recognizable event participants for commercial use.
 

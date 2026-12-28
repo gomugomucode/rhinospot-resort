@@ -1,12 +1,5 @@
 [
   {
-    "path": "public/media/hero.webp",
-    "source": "https://www.facebook.com/photo/?fbid=430300982530664",
-    "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
-    "sourcePlatform": "Facebook official page",
-    "transformation": "Optimized WebP; no AI or content changes"
-  },
-  {
     "path": "public/media/logo.webp",
     "source": "https://www.facebook.com/photo/?fbid=430466825847413",
     "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
@@ -18,7 +11,7 @@
     "source": "https://www.facebook.com/photo.php?fbid=1032845642276192&set=pb.100066522970318.-2207520000&type=3",
     "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
     "sourcePlatform": "Facebook official page",
-    "transformation": "Optimized WebP; no AI or content changes"
+    "transformation": "1280 × 1600 official Facebook photograph, optimized WebP; selected as the homepage hero on 2026-12-28, with responsive object-position; no upscaling or content changes."
   },
   {
     "path": "public/media/rhino.webp",
@@ -86,9 +79,9 @@
   {
     "path": "public/media/maps-exterior.webp",
     "source": "https://www.google.com/maps/search/?api=1&query=27.6660902%2C84.2305278",
-    "originalImage": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Oi-NLTQazxMkH-FgSroS40FVKBw7n_jhTa78IEZElsvM_GJIeq2MwI7WF-3nl1gHfASyrEf-69m0KRWfraWUZArzubQGf7WK_k2Gd-j7pnxQeyE15rqTBP7oOO6Vc440m_9CUtKyIzBxo=w203-h270-k-no",
+    "originalImage": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Oi-NLTQazxMkH-FgSroS40FVKBw7n_jhTa78IEZElsvM_GJIeq2MwI7WF-3nl1gHfASyrEf-69m0KRWfraWUZArzubQGf7WK_k2Gd-j7pnxQeyE15rqTBP7oOO6Vc440m_9CUtKyIzBxo=s1600",
     "sourcePlatform": "Google Maps owner-uploaded image",
     "rights": "Owner reuse permission confirmed by requester on 2026-12-27; media rights remain with their respective owners.",
-    "transformation": "202 × 270 thumbnail optimized as WebP; no AI or content changes"
+    "transformation": "Owner photo, full 1200 × 1600 rendition retrieved 2026-12-28; optimized WebP from original JPEG with no upscaling, content alteration, or watermark removal; responsive delivery."
   }
 ]

@@ -24,7 +24,7 @@ export default function Contact(){
     </section>
     <section className="section soft"><div className="container contact-map-grid">
       <MapLoad/>
-      <div className="contact-details"><h2>Location</h2><p className="intro">{business.address}</p><figure className="maps-photo"><Image src="/media/maps-exterior.webp" width={202} height={270} alt="Resort restaurant exterior illuminated in blue at night" unoptimized/><figcaption><a href={business.maps} target="_blank" rel="noreferrer">Resort exterior · Owner photo on Google Maps <ArrowUpRight size={14}/></a></figcaption></figure><div className="section-action"><Button href={business.directions}>Open directions in Maps</Button></div></div>
+      <div className="contact-details"><h2>Location</h2><p className="intro">{business.address}</p><figure className="maps-photo"><Image src="/media/maps-exterior.webp" width={1200} height={1600} sizes="101px" alt="Resort restaurant exterior illuminated in blue at night"/><figcaption><a href={business.maps} target="_blank" rel="noreferrer">Resort exterior · Owner photo on Google Maps <ArrowUpRight size={14}/></a></figcaption></figure><div className="section-action"><Button href={business.directions}>Open directions in Maps</Button></div></div>
     </div></section>
     <ClosingCTA/>
   </>

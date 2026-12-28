@@ -12,7 +12,7 @@ export const pageSeo = {
   "/": {
     title: "Rhino Spot Resort | Nature Stay in Devchuli, Nawalpur",
     description: "Discover Rhino Spot Resort in Kujauli, Devchuli, Nawalpur, Nepal. Explore machan towers, lodge and villa stays, jungle safari, dining and celebrations.",
-    image: "hero", label: "Home",
+    image: "machan-night", label: "Home",
   },
   "/about": {
     title: "About our resort in Devchuli, Nawalpur",
@@ -62,7 +62,7 @@ export const pageSeo = {
   "/privacy-policy": {
     title: "Privacy policy",
     description: "Learn how enquiry details and external services are handled on Rhino Spot Resort's website.",
-    image: "hero", label: "Privacy Policy",
+    image: "machan-night", label: "Privacy Policy",
   },
 } as const satisfies Record<string, SeoEntry>;
 
@@ -103,7 +103,7 @@ export const lodgingSchema = {
       alternateName: business.fullName,
       url: absoluteUrl("/"),
       description: "Nature-focused resort in Devchuli-17, Kujauli, Nawalpur, Nepal, with accommodation, dining, machan towers and jungle safari enquiries.",
-      image: ["hero", "property", "machan-night", "room-twin", "restaurant"].map(id => absoluteUrl(`/media/${id}.webp`)),
+      image: ["machan-night", "property", "maps-exterior", "room-twin", "restaurant"].map(id => absoluteUrl(`/media/${id}.webp`)),
       logo: absoluteUrl("/media/logo.webp"),
       telephone: business.phones[0].replace(/\s/g, ""),
       email: business.email,
