@@ -110,6 +110,24 @@ async function auditRoute(page,path,viewport){
     assert.equal(url.pathname,"/9779845716181");
     assert.equal(url.searchParams.get("text"),"Hello Rhino Spot Resort! I would like to enquire about a stay.\nCheck-in: 2099-04-10\nCheck-out: 2099-04-12\nAdults: 3\nChildren: 1\nPlease confirm availability and rates. Thank you!");
   }
+  if(path==="/events"&&viewport.width===390){
+    const form=page.getByRole("form",{name:"Plan a celebration."});
+    await form.getByRole("button",{name:"Review event enquiry"}).click();
+    await form.locator(".field-error").first().waitFor();
+    assert.equal(await form.locator(".field-error").count(),3);
+    await form.locator("[name=name]").fill("Event Test");
+    await form.locator("[name=phone]").fill("+977 9800000000");
+    await form.locator("[name=event]").selectOption("Family gathering");
+    await form.locator("[name=date]").fill("2099-05-12");
+    await form.locator("[name=guests]").fill("12");
+    await form.locator("[name=requests]").fill("Outdoor seating");
+    await form.getByRole("button",{name:"Review event enquiry"}).click();
+    const link=page.getByRole("link",{name:"Open WhatsApp",exact:true});
+    await link.waitFor();
+    const url=new URL(await link.getAttribute("href"));
+    assert.equal(url.pathname,"/9779845716181");
+    assert.equal(url.searchParams.get("text"),"Hello Rhino Spot Resort! I'd like to enquire about an event.\nName: Event Test\nPhone: +977 9800000000\nEvent: Family gathering\nDate: 2099-05-12\nGuests: 12\nRequests: Outdoor seating\nPlease confirm availability and arrangements.");
+  }
   if(path==="/gallery"){
     await page.locator(".gallery-tile").first().click();
     await page.locator("dialog[open]").waitFor();
