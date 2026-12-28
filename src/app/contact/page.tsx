@@ -1,13 +1,14 @@
+import { PageSchema } from "@/components/page-schema";
 import Image from "next/image";
 import {PageHero,Button,ClosingCTA} from "@/components/ui";
-import {MapLoad} from "@/components/gallery";
+import {MapLoad} from "@/components/map-load";
 import {ContactForm} from "@/components/forms";
 import {business} from "@/data/site";
 import {pageMeta} from "@/lib/seo";
 import {MapPin,Phone,Mail,MessageCircle,ArrowUpRight} from "lucide-react";
 export const metadata=pageMeta("/contact");
 export default function Contact(){
-  return <>
+  return <><PageSchema path="/contact"/>
     <PageHero compact title="Contact & directions" description="Send an enquiry or find us in Devchuli-17, Kujauli, Nawalpur, Nepal."/>
     <section className="section">
       <div className="container contact-grid">

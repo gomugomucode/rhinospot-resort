@@ -1,0 +1,72 @@
+name: Lighthouse audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [home, content, enquiry]
+    env:
+      AUDIT_GROUP: ${{ matrix.group }}
+      AUDIT_BASE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:3000' || 'https://rhinospot-resort.vercel.app' }}
+      SITE_INDEXABLE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false lighthouse@12.8.2 chrome-launcher@1
+      - if: github.event_name == 'pull_request'
+        run: |
+          npm run build
+          npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/rhino-server.log 2>&1 &
+          for i in {1..60}; do
+            curl --fail --silent "$AUDIT_BASE_URL" > /dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/rhino-server.log
+          exit 1
+      - if: github.event_name != 'pull_request'
+        run: node scripts/wait-for-live.mjs
+      - run: node scripts/lighthouse-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.group }}
+          path: test-results/lighthouse
+          retention-days: 14
+  production-browser-qa:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AUDIT_BASE_URL: https://rhinospot-resort.vercel.app
+      AUDIT_PRODUCTION: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/wait-for-live.mjs
+      - run: node scripts/responsive-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-responsive-screenshots
+          path: test-results/responsive
+          if-no-files-found: ignore
+          retention-days: 7

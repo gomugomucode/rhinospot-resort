@@ -46,3 +46,14 @@ test("local schema contains real address, coordinates, media and site identity",
   assert.ok(!("aggregateRating" in resort));
   assert.equal(site.publisher?.["@id"], resort["@id"]);
 });
+
+test("each canonical page is connected to the same verified resort and website entities", async () => {
+  const { pageSchema } = await import("../src/lib/seo.ts");
+  for (const path of seoPaths) {
+    const schema = pageSchema(path);
+    assert.equal(schema.url, pageMeta(path).alternates?.canonical);
+    assert.equal(schema.about["@id"], lodgingSchema["@graph"][0]["@id"]);
+    assert.equal(schema.isPartOf["@id"], lodgingSchema["@graph"][1]["@id"]);
+    assert.equal(schema.inLanguage, "en-NP");
+  }
+});

@@ -52,12 +52,12 @@ export const pageSeo = {
   "/contact": {
     title: "Contact & directions to Devchuli-17, Kujauli",
     description: "Find Rhino Spot Resort in Devchuli-17, Kujauli, Nawalpur, Nepal. Get Google Maps directions, phone numbers, email and WhatsApp contact details.",
-    image: "property", label: "Contact",
+    image: "maps-exterior", label: "Contact",
   },
   "/booking": {
     title: "Booking enquiries in Devchuli, Nawalpur",
     description: "Enquire directly about staying at Rhino Spot Resort in Nawalpur. Confirm room availability, rates, dates and jungle safari arrangements with our team.",
-    image: "room", label: "Booking",
+    image: "property", label: "Booking",
   },
   "/privacy-policy": {
     title: "Privacy policy",
@@ -132,3 +132,18 @@ export const lodgingSchema = {
     },
   ],
 };
+
+/** Connect each canonical page to the resort entity and its actual social image. */
+export function pageSchema(path: SeoPath) {
+  const entry = pageSeo[path];
+  const canonical = absoluteUrl(path);
+  const type = path === "/about" ? "AboutPage" : path === "/contact" ? "ContactPage" : path === "/gallery" ? "CollectionPage" : "WebPage";
+  return {
+    "@context": "https://schema.org", "@type": type, "@id": canonical + "#webpage",
+    url: canonical, name: path === "/" ? entry.title : `${entry.title} | ${business.name}`,
+    description: entry.description, inLanguage: "en-NP",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": resortId },
+    ...(path === "/privacy-policy" ? {} : { primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(`/media/${entry.image}.webp`) } }),
+  };
+}
