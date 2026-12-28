@@ -50,7 +50,10 @@ async function auditRoute(page,path,viewport){
   if(process.env.AUDIT_PRODUCTION==="1"){
     assert.ok(!response.headers()["x-robots-tag"]?.includes("noindex"), "Unexpected noindex header");
     assert.ok(!(await page.locator("meta[name=robots]").getAttribute("content"))?.includes("noindex"),"Unexpected robots noindex");
-    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), new URL(path,origin).href);
+    // Compare normalized absolute URLs: the root with and without a trailing slash is equivalent.
+    const canonical=await page.locator("link[rel=canonical]").getAttribute("href");
+    assert.ok(canonical,"Missing canonical URL");
+    assert.equal(new URL(canonical).href,new URL(path,origin).href);
     assert.ok((await page.locator("meta[name=description]").getAttribute("content")).length > 40);
     assert.match(await page.title(),/Rhino Spot Resort/i);
     const schemas=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)));
