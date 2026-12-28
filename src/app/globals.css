@@ -536,3 +536,8 @@ h3{font-size:clamp(1.2rem,1.8vw,1.65rem);line-height:1.25;letter-spacing:-.015em
 }
 @media(max-width:480px){.brand{gap:8px}.brand strong{font-size:19px}.btn{max-width:100%}.hero-content .button-row{align-items:flex-start}.pillar .picture{aspect-ratio:16/10}.signature-collage{gap:7px}.reel-grid{gap:24px}.card-copy{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.picture img,.gallery-tile img,.btn{transition:none}.pillar:hover img,.gallery-tile:hover img,.reel-card:hover img{transform:none}}
+
+/* Use the full-resolution official dusk photo with its towers and illuminated garden in frame. */
+.hero-photo img{object-position:center 77%}
+.signature-day-photo{aspect-ratio:4/3;border-radius:3px}
+@media(max-width:480px){.hero-photo img{object-position:center 75%}}

@@ -23,3 +23,6 @@ Crawler instructions: https://rhinospot-resort.vercel.app/robots.txt
 - ESLint, TypeScript and 10 unit tests passed.
 - Local production build: eleven URLs returned index/follow, unique titles/descriptions, canonical and social metadata, Resort JSON-LD, and no X-Robots-Tag noindex header. Sitemap includes 11 canonical pages and 12 distinct real photographs; unknown routes retain noindex.
 - Local preview build with SITE_INDEXABLE=1: all eleven URLs returned noindex/nofollow and X-Robots-Tag; robots disallows crawling and sitemap contains zero URLs.
+
+## Media refresh — 2026-12-28
+The sitemap and social metadata now point to the 1280 × 1600 official machan photo, 1600-pixel-long-edge gallery photographs, and the 1200 × 1600 owner-uploaded Maps exterior. The old 720 × 540 cover was removed. All 11 canonical page URLs are unchanged.
