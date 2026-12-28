@@ -16,3 +16,30 @@ for (const file of (await readdir(input)).filter(f => f.endsWith(".webp") && f !
     .toFile(dest.pathname);
 }
 console.log("Prepared responsive display crops from original resort photography.");
+
+// Critical images are encoded during the build, not on a visitor's first request.
+// Use the same center crop on inner pages as the CSS cover presentation.
+const priority = new URL("priority/", output);
+await mkdir(priority, { recursive: true });
+const home = new URL("machan-night.webp", input);
+const homeMetadata = await sharp(home.pathname).metadata();
+const mobileHeight = Math.round(homeMetadata.width * 3 / 4);
+const mobileFrame = await sharp(home.pathname).extract({
+  left: 0, top: Math.round((homeMetadata.height - mobileHeight) * 0.75),
+  width: homeMetadata.width, height: mobileHeight,
+}).toBuffer();
+async function encodeVariants(source, stem, widths) {
+  for (const width of widths) {
+    const base = sharp(source).resize({ width, withoutEnlargement: true });
+    await Promise.all([
+      base.clone().avif({ quality: 57, effort: 3 }).toFile(new URL(stem + "-" + width + ".avif", priority).pathname),
+      base.clone().webp({ quality: 82, effort: 4 }).toFile(new URL(stem + "-" + width + ".webp", priority).pathname),
+    ]);
+  }
+}
+await encodeVariants(mobileFrame, "machan-night-mobile", [480, 720, 960, 1200]);
+await encodeVariants(home.pathname, "machan-night-original", [480, 720, 960, 1280]);
+for (const id of ["property", "room-twin", "rhino", "restaurant", "celebration"]) {
+  await encodeVariants(new URL(id + "-4x3.webp", output).pathname, id + "-4x3", [480, 720, 960, 1200]);
+}
+console.log("Pre-encoded AVIF and WebP priority photo variants.");

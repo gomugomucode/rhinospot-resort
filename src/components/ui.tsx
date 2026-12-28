@@ -1,10 +1,11 @@
+import { PriorityPhoto } from "./priority-photo";
 import type {ReactNode} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {ArrowUpRight,ArrowRight,Play,MapPin,Phone} from "lucide-react";
 import {photo,type PhotoId,business,reels} from "@/data/site";
 export function Button({href,children,variant="primary"}:{href:string;children:ReactNode;variant?:"primary"|"light"|"outline"}){return href.startsWith("/")?<Link prefetch={false} className={"btn btn-"+variant} href={href}>{children}<ArrowUpRight size={18}/></Link>:<a className={"btn btn-"+variant} href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={18}/></a>}
-export function Picture({id,className="",priority=false,crop=false,sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 900px) calc(100vw - 72px), (max-width: 1392px) 48vw, 660px"}:{id:PhotoId;className?:string;priority?:boolean;crop?:boolean;sizes?:string}){const p=photo(id);return <div className={"picture "+className}><Image src={crop?"/media-display/"+id+"-4x3.webp":"/media/"+id+".webp"} alt={p.alt} fill sizes={priority?sizes:"auto, "+sizes} preload={priority}/></div>}
+export function Picture({id,className="",priority=false,crop=false,sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 900px) calc(100vw - 72px), (max-width: 1392px) 48vw, 660px"}:{id:PhotoId;className?:string;priority?:boolean;crop?:boolean;sizes?:string}){if(priority)return <PriorityPhoto id={id} className={className} sizes={sizes}/>;const p=photo(id);return <div className={"picture "+className}><Image src={crop?"/media-display/"+id+"-4x3.webp":"/media/"+id+".webp"} alt={p.alt} fill sizes={"auto, "+sizes}/></div>}
 export function SectionHeading({eyebrow,title,description}:{eyebrow?:string;title:string;description?:string}){return <div className="section-heading">{eyebrow&&<p className="eyebrow"><span/>{eyebrow}</p>}<h2>{title}</h2>{description&&<p className="intro">{description}</p>}</div>}
 export function PageHero({title,description,image,compact=false}:{title:string;description:string;image?:PhotoId;compact?:boolean}){
   return <section className={"page-hero"+(compact?" page-hero-compact":"")}><div className={"container "+(compact?"":"page-hero-grid")}><div className="page-hero-copy"><h1>{title}</h1><p>{description}</p></div>{image&&<Picture id={image} priority crop className="page-hero-photo" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 900px) calc(100vw - 72px), (max-width: 1392px) 48vw, 660px"/>}</div></section>

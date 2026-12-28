@@ -541,3 +541,6 @@ h3{font-size:clamp(1.2rem,1.8vw,1.65rem);line-height:1.25;letter-spacing:-.015em
 .hero-photo img{object-position:center 77%}
 .signature-day-photo{aspect-ratio:4/3;border-radius:3px}
 @media(max-width:480px){.hero-photo img{object-position:center 75%}}
+
+/* Explicit dimensions for build-time encoded picture sources; no layout shift. */
+.priority-picture picture,.priority-picture img{position:absolute;inset:0;width:100%;height:100%;display:block}

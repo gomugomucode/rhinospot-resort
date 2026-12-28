@@ -8,7 +8,7 @@ Primary optimizations:
 - Defer full booking schema and message generation until homepage form submission. Keep existing validation and WhatsApp destination.
 - Move the static footer out of the client layout and isolate click-to-load Google Maps.
 - Disable speculative bulk link prefetching, use optimized local WOFF2 fonts and size-adjusted fallback.
-- Serve crop-specific responsive AVIF/WebP variants, preserve full-resolution lightbox and social images, and avoid a hidden lightbox request.
+- Pre-encode the most critical hero photos into art-directed AVIF/WebP variants during the build to avoid cold runtime encoding. Serve crop-specific responsive variants, preserve full-resolution lightbox and social images, and avoid a hidden lightbox request.
 - Connect each canonical page to the existing verified Resort and WebSite structured data. Validate canonical URLs, production robots, sitemap, and social image relevance.
 - Test five viewport widths per route and intercept WhatsApp requests without contacting the resort.
 

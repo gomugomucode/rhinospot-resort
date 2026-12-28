@@ -10,7 +10,7 @@ const config: NextConfig = {
       {key:"X-Frame-Options",value:"DENY"},
       {key:"Permissions-Policy",value:"camera=(), microphone=(), geolocation=()"},
       ...(indexingConfig.indexable ? [] : [{key:"X-Robots-Tag",value:"noindex, nofollow"}])
-    ]}];
+     ]}, {source:"/media-display/:path*",headers:[{key:"Cache-Control",value:"public, max-age=86400, stale-while-revalidate=604800"}]}];
   },
   images: {
     // Keep source photos intact; deliver only the resolution required by each viewport.

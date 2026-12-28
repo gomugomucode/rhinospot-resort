@@ -5,7 +5,7 @@ for (let attempt = 0; attempt < 60; attempt++) {
   try {
     const response = await fetch(origin + "/?release-check=" + sha, { cache: "no-store" });
     const release = response.headers.get("x-rhino-release");
-    const crop = await fetch(origin + "/media-display/machan-night-4x3.webp", { method: "HEAD" });
+    const crop = await fetch(origin + "/media-display/priority/machan-night-mobile-720.webp", { method: "HEAD" });
     if (response.ok && crop.ok && crop.headers.get("content-type")?.includes("image/webp") &&
         (release ? release === sha : true)) {
       console.log("Live optimized deployment ready", release || "(display photo confirmed)");
