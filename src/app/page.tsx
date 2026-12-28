@@ -1,19 +1,43 @@
 import Link from "next/link";
-import {ArrowRight,ArrowUpRight,MapPin,Star,Compass} from "lucide-react";
-import {Picture,Button,SectionHeading,Story,Card,ClosingCTA,LocationOverview,ReelCards} from "@/components/ui";
+import {ArrowRight,ArrowUpRight,MapPin,Star} from "lucide-react";
+import {Picture,Button,SectionHeading,Story,ClosingCTA,LocationOverview,ReelCards} from "@/components/ui";
 import {QuickBooking} from "@/components/forms";
 import {business,pillars} from "@/data/site";
 import {pageMeta} from "@/lib/seo";
 export const metadata=pageMeta("/");
 export default function Home(){return <>
-<section className="home-hero"><div className="hero-main"><div className="hero-content"><p className="eyebrow"><MapPin size={16}/> DEVCHULI, NAWALPUR · NEPAL</p><h1>Stay close<br/>to the <em>wild.</em></h1><p>Wake up to nature. Discover a peaceful resort, unforgettable wildlife experiences and authentic Nepali hospitality.</p><div className="button-row"><Button href="/booking" variant="light">Book your stay</Button><Link className="hero-text-link" href="/experiences">Explore experiences <ArrowRight size={18}/></Link></div><a className="hero-rating" href={business.maps} target="_blank" rel="noreferrer"><Star size={16} fill="currentColor"/> <strong>{business.rating.score}/5</strong><span>Google · {business.rating.reviews} reviews</span><ArrowUpRight size={14}/></a></div><div className="hero-visual"><Picture id="hero" priority className="hero-photo" sizes="(max-width: 800px) 100vw, 57vw"/><div className="hero-caption"><Compass size={17}/> The signature machan towers</div></div></div></section>
-<section className="booking-strip" aria-labelledby="quick-booking-title"><div className="container"><div className="quick-booking-heading"><h2 id="quick-booking-title">Plan your stay.</h2><p>Choose your dates and send an enquiry directly to the resort.</p></div><QuickBooking/></div></section>
-<section className="section intro-section"><div className="container intro-grid"><div><p className="eyebrow"><span/> WELCOME TO RHINO SPOT RESORT</p><h2>Leave the rush.<br/>Find the rhythm of nature.</h2></div><div><p className="intro">Rhino Spot Resort is a nature-focused retreat in Kujauli, Devchuli-17, Nawalpur, Nepal. Slow down in our lodge or villa accommodation, share a meal, discover wildlife and plan memorable celebrations together.</p><Link className="text-link" href="/about">Get to know us <ArrowRight size={18}/></Link></div></div></section>
-<section className="section pillars"><div className="container"><SectionHeading eyebrow="YOUR ESCAPE, YOUR WAY" title="More than a place to stay." description="Discover four ways to spend your time at Rhino Spot Resort."/><div className="pillars-grid">{pillars.map(p=><Link href={p.href} key={p.title} className="pillar"><Picture id={p.image} sizes="(max-width: 700px) 90vw, 25vw"/><div><h3>{p.title}</h3><p>{p.description}</p><span>Discover <ArrowRight size={16}/></span></div></Link>)}</div></div></section>
-<section className="signature"><div className="container signature-grid"><div className="signature-collage"><Picture id="machan-night" className="signature-large"/><Picture id="hero" className="signature-small"/></div><div><p className="eyebrow"><span/> OUR SIGNATURE EXPERIENCE</p><h2>See nature from a different perspective.</h2><p>Our elevated, thatched-roof machan towers offer a distinctive view of the surrounding landscape. Take in the scenery and, when nature allows, the wildlife beyond.</p><Button href="/experiences" variant="light">Discover the machan</Button></div></div></section>
-<Story eyebrow="REST & RECHARGE" title="A comfortable retreat after adventure." description="Settle into lodge or villa accommodation and enjoy the easy pace of the resort. Ask our team about current room options, facilities and rates." image="room-twin"><Button href="/stay">Explore accommodation</Button></Story>
-<section className="section soft"><div className="container"><SectionHeading eyebrow="DISCOVER THE WILD" title="A glimpse of nature." description="Explore the national park and the wildlife-rich landscapes of Nawalpur. Every sighting is different."/><div className="cards-grid two"><Card image="rhino" title="National park safari" description="Ask our team about safari arrangements and availability." href="/experiences"/><Card image="rhino-river" title="Wildlife observation" description="Discover the landscapes and wildlife moments shared by the resort." href="/experiences"/></div></div></section>
-<Story eyebrow="GATHER AROUND THE TABLE" title="Good food, good company." description="Enjoy local flavors, restaurant service, outdoor seating and drinks with friends or family." image="restaurant" reverse><Button href="/dining">Explore dining</Button></Story>
-<Story eyebrow="MAKE MEMORIES" title="Celebrate the little and big moments." description="From private parties and family gatherings to campfire nights and occasional live music, share a memorable moment at Rhino Spot Resort." image="celebration"><Button href="/events">Plan an event</Button></Story>
-<section className="section soft"><div className="container"><SectionHeading eyebrow="MOMENTS AT RHINO SPOT" title="See it for yourself." description="Real scenes from the resort, its wildlife and experiences."/><ReelCards/><div className="section-action"><Button href="/gallery">Explore the gallery</Button></div></div></section>
-<LocationOverview/><ClosingCTA/></>}
+  <section className="home-hero">
+    <div className="hero-main">
+      <div className="hero-content">
+        <p className="eyebrow"><MapPin size={17}/> Devchuli-17, Kujauli, Nawalpur</p>
+        <h1>Rhino Spot <span>Resort</span></h1>
+        <p className="hero-kicker">A nature stay with machan towers and Kalij Farm.</p>
+        <p>Stay in Nawalpur, enjoy Nepali meals and ask our team about jungle safaris, wildlife and family gatherings.</p>
+        <div className="button-row"><Button href="/booking" variant="light">Enquire about a stay</Button><Link className="hero-text-link" href="/experiences">Explore the resort <ArrowRight size={18}/></Link></div>
+        <a className="hero-rating" href={business.maps} target="_blank" rel="noreferrer"><Star size={18} fill="currentColor"/> <strong>{business.rating.score}/5</strong><span>{business.rating.reviews} Google reviews</span><ArrowUpRight size={14}/></a>
+      </div>
+      <div className="hero-visual">
+        <Picture id="hero" priority className="hero-photo" sizes="(max-width: 900px) 100vw, 57vw"/>
+        <div className="hero-caption">Our machan observation towers</div>
+      </div>
+    </div>
+  </section>
+  <section className="booking-strip" aria-labelledby="quick-booking-title">
+    <div className="container"><div className="quick-booking-heading"><h2 id="quick-booking-title">Plan your stay</h2><p>Choose your dates to start a booking enquiry.</p></div><QuickBooking/></div>
+  </section>
+  <section className="section intro-section"><div className="container intro-grid">
+    <div><h2>Welcome to Rhino Spot Resort &amp; Kalij Farm</h2></div>
+    <div><p className="intro">We are in Kujauli, Ward 17 of Devchuli, Nawalpur. Our resort brings lodge and villa accommodation, restaurant dining and raised machan towers together in one place. Visit with family or friends, or contact us to arrange your stay.</p><Link className="text-link" href="/about">About the resort <ArrowRight size={18}/></Link></div>
+  </div></section>
+  <section className="section pillars"><div className="container">
+    <SectionHeading title="At the resort"/>
+    <div className="pillars-grid">{pillars.map(p=><Link href={p.href} key={p.title} className="pillar"><Picture id={p.image} sizes="(max-width: 480px) 90vw, (max-width: 1000px) 50vw, 25vw"/><div><h3>{p.title}</h3><p>{p.description}</p><span>{p.action} <ArrowRight size={17}/></span></div></Link>)}</div>
+  </div></section>
+  <section className="signature"><div className="container signature-grid">
+    <div className="signature-collage"><Picture id="machan-night" className="signature-large"/><Picture id="property" className="signature-small"/></div>
+    <div><h2>From the machan towers</h2><p>Our raised, thatched-roof towers overlook the surrounding landscape. Spend time outdoors, watch for wildlife and ask the resort team about safari arrangements. Sightings depend on nature.</p><Button href="/experiences" variant="light">Machan &amp; safari experiences</Button></div>
+  </div></section>
+  <Story title="Lodge and villa stays" description="Take a look at our guest rooms, then ask us which accommodation is available for your group and dates." image="room-twin"><Button href="/stay">View accommodation</Button></Story>
+  <section className="section soft"><div className="container"><SectionHeading title="Videos from Rhino Spot Resort" description="Watch the original videos on our Facebook page."/><ReelCards/><div className="section-action"><Button href="/gallery">View all photos &amp; videos</Button></div></div></section>
+  <LocationOverview/><ClosingCTA/>
+</>}

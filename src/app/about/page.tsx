@@ -1,5 +1,13 @@
-import {PageHero,Story,SectionHeading,Picture,ClosingCTA} from "@/components/ui";
+import {PageHero,Story,SectionHeading,ClosingCTA,Button,LocationOverview} from "@/components/ui";
 import {pageMeta} from "@/lib/seo";
-import {MapPin,Trees,Utensils,Users} from "lucide-react";
 export const metadata=pageMeta("/about");
-export default function About(){return <><PageHero eyebrow="OUR PLACE IN NATURE" title="A different kind of getaway." description="Rhino Spot Resort & The Game Farm – Kalij Farm, located in Devchuli-17, Kujauli, Nawalpur." image="hero"/><Story eyebrow="A PEACEFUL RETREAT" title="Rooted in the landscape." description="Our resort brings accommodation, dining and nature experiences together in one place. The distinctive raised machan towers and thatched roofs reflect the resort's connection with the outdoors." image="property"/><section className="section soft"><div className="container values"><SectionHeading title="The things we bring together."/><div className="values-grid">{[{Icon:Trees,title:"Nature",description:"A chance to experience the landscapes and wildlife of Nawalpur."},{Icon:Utensils,title:"Hospitality",description:"Restaurant service, local food and time spent together."},{Icon:Users,title:"Togetherness",description:"Space for family vacations, private gatherings and celebrations."},{Icon:MapPin,title:"Local character",description:"A resort in Devchuli-17, Kujauli, with a distinctive machan setting."}].map(({Icon,title,description})=><article key={title}><Icon size={29}/><h3>{title}</h3><p>{description}</p></article>)}</div></div></section><section className="section"><div className="container story"><Picture id="machan-night" className="story-photo"/><div><SectionHeading eyebrow="THE RESORT AFTER DARK" title="A place to slow down." description="Take a break from the everyday, spend time with loved ones and make the most of the resort's natural surroundings and dining facilities."/></div></div></section><ClosingCTA/></>}
+export default function About(){return <>
+  <PageHero title="About Rhino Spot Resort" description="Rhino Spot Resort & The Game Farm – Kalij Farm is located in Devchuli-17, Kujauli, Nawalpur." image="property"/>
+  <Story title="Our machan towers" description="The elevated thatched-roof observation towers are a familiar feature of the resort grounds. Guests can enquire about access, wildlife viewing and national park safari arrangements." image="machan-night"><Button href="/experiences">Explore the machan &amp; safari</Button></Story>
+  <section className="section soft"><div className="container about-benefits"><SectionHeading title="Stay, eat and spend time together"/><div className="about-detail-list">
+    <article><h3>Lodge and villa accommodation</h3><p>Ask our team about room availability, facilities and rates for your dates.</p></article>
+    <article><h3>Restaurant and outdoor dining</h3><p>Visit for Nepali meals, drinks or a group meal. Contact us for the current menu.</p></article>
+    <article><h3>Private gatherings</h3><p>Enquire about arrangements for family visits, celebrations and evening campfires.</p></article>
+  </div></div></section>
+  <LocationOverview/><ClosingCTA/>
+</>}
