@@ -4,7 +4,7 @@ import {mkdir} from "node:fs/promises";
 import {chromium} from "playwright";
 
 const routes=["/","/about","/stay","/experiences","/dining","/events","/packages","/gallery","/contact","/booking"];
-const viewports=[{width:320,height:740},{width:390,height:844},{width:768,height:1024},{width:1024,height:768}];
+const viewports=[{width:320,height:740},{width:390,height:844},{width:768,height:1024},{width:1024,height:768},{width:1440,height:960}];
 const origin=process.env.AUDIT_BASE_URL||"http://127.0.0.1:3100";
 const output="test-results/responsive";
 await mkdir(output,{recursive:true});
@@ -51,13 +51,23 @@ async function auditRoute(page,path,viewport){
   await loadAllImages(page);
   await assertNoOverflow(page);
   const menu=page.getByRole("button",{name:"Open menu"});
-  assert.ok(await menu.isVisible(),"Tablet/mobile menu is not visible");
-  await menu.click();
-  const nav=page.getByRole("navigation",{name:"Mobile navigation"});
-  assert.ok(await nav.isVisible());
-  assert.equal(await nav.getByRole("link").count(),10);
-  await assertNoOverflow(page);
-  await page.getByRole("button",{name:"Close menu"}).click();
+  if(viewport.width<=1100){
+    assert.ok(await menu.isVisible(),"Tablet/mobile menu is not visible");
+    await menu.click();
+    const nav=page.getByRole("navigation",{name:"Mobile navigation"});
+    assert.ok(await nav.isVisible());
+    assert.equal(await nav.getByRole("link").count(),10);
+    await assertNoOverflow(page);
+    await page.getByRole("button",{name:"Close menu"}).click();
+  }else{
+    assert.ok(!await menu.isVisible(),"Mobile menu is visible on desktop");
+    const nav=page.getByRole("navigation",{name:"Main navigation"});
+    assert.ok(await nav.isVisible());
+    assert.equal(await nav.getByRole("link").count(),8);
+    assert.ok(await page.locator(".header-book").isVisible());
+    const gap=await page.evaluate(()=>document.querySelector(".header-book").getBoundingClientRect().left-document.querySelector(".desktop-nav").getBoundingClientRect().right);
+    assert.ok(gap>=0,"Desktop booking button overlaps navigation");
+  }
   // Verify every form's basic touch targets and prevent mobile Safari's focus zoom.
   const fields=await page.locator("main form input,main form select,main form textarea").evaluateAll(items=>items.map(e=>({height:e.getBoundingClientRect().height,font:parseFloat(getComputedStyle(e).fontSize),width:e.getBoundingClientRect().width})));
   for(const field of fields){
@@ -68,7 +78,8 @@ async function auditRoute(page,path,viewport){
     const order=await page.evaluate(()=>{const h=document.querySelector(".home-hero").getBoundingClientRect(),f=document.querySelector(".quick-booking").getBoundingClientRect(),w=document.querySelector(".intro-section").getBoundingClientRect();return h.bottom<=f.top&&f.bottom<=w.top});
     assert.ok(order,"Booking form overlaps hero or welcome");
   }
-  if(viewport.width===390||viewport.width===768)await page.screenshot({path:output+"/"+fileName(path,viewport.width)+".png",animations:"disabled"});
+  if([390,768,1440].includes(viewport.width))await page.screenshot({path:output+"/"+fileName(path,viewport.width)+".png",animations:"disabled"});
+  if(path==="/"&&[390,1440].includes(viewport.width))await page.screenshot({path:output+"/home-full-"+viewport.width+".png",fullPage:true,animations:"disabled"});
   if(path==="/gallery"){
     await page.locator(".gallery-tile").first().click();
     await page.locator("dialog[open]").waitFor();
@@ -79,6 +90,26 @@ async function auditRoute(page,path,viewport){
     await page.getByRole("button",{name:"Videos",exact:true}).click();
     assert.equal(await page.locator(".reel-card").count(),4);
     await assertNoOverflow(page);
+  }
+  if(path==="/booking"){
+    const form=page.locator(".booking-grid form");
+    await form.getByRole("button",{name:"Review enquiry"}).click();
+    await form.locator(".field-error").first().waitFor();
+    assert.ok(await form.locator(".field-error").count()>=4);
+    const future=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+    const checkIn=future(10),checkOut=future(12);
+    for(const [key,value] of Object.entries({name:"Responsive Test",phone:"+977 9800000000",checkIn,checkOut,adults:"3",children:"1"})){
+      await form.locator('[name="'+key+'"]').fill(value);
+    }
+    await form.locator("[name=accommodation]").selectOption("Villa");
+    await form.locator("[name=safari]").selectOption("Yes");
+    await form.getByRole("button",{name:"Review enquiry"}).click();
+    const link=page.getByRole("link",{name:"Open WhatsApp",exact:true});
+    await link.waitFor();
+    const url=new URL(await link.getAttribute("href"));
+    assert.equal(url.pathname,"/9779845716181");
+    const message=url.searchParams.get("text");
+    for(const value of ["Name: Responsive Test","Check-in: "+checkIn,"Check-out: "+checkOut,"Adults: 3","Children: 1","Accommodation: Villa","Safari: Yes"])assert.ok(message.includes(value),message);
   }
   if(path==="/contact"){
     const form=page.getByRole("form",{name:"Send us a message."});
@@ -105,7 +136,7 @@ try{
   await waitForServer();
   browser=await chromium.launch();
   for(const viewport of viewports){
-    const context=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:true,isMobile:true});
+    const context=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:viewport.width<=1100,isMobile:viewport.width<=1100});
     for(const path of routes){
       const page=await context.newPage();
       const errors=[];

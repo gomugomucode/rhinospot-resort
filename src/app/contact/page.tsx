@@ -8,12 +8,12 @@ import {MapPin,Phone,Mail,MessageCircle,ArrowUpRight} from "lucide-react";
 export const metadata=pageMeta("/contact");
 export default function Contact(){
   return <>
-    <PageHero eyebrow="VISIT RHINO SPOT" title="We look forward to welcoming you." description="Find us in Devchuli-17, Kujauli, Nawalpur, Nepal." image="property"/>
+    <PageHero compact title="Contact & directions" description="Send an enquiry or find us in Devchuli-17, Kujauli, Nawalpur, Nepal."/>
     <section className="section">
       <div className="container contact-grid">
         <ContactForm/>
         <div className="contact-details">
-          <h2>Let’s get in touch.</h2>
+          <h2>Resort contact details</h2>
           <div className="contact-item"><MapPin/><div><h3>Address</h3><p>{business.address}</p><a className="text-link" href={business.directions} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={16}/></a></div></div>
           <div className="contact-item"><Phone/><div><h3>Phone</h3>{business.phones.map(t=><p key={t}><a href={"tel:"+t.replace(/\s/g,"")}>{t}</a></p>)}</div></div>
           <div className="contact-item"><Mail/><div><h3>Email</h3><a href={"mailto:"+business.email}>{business.email}</a></div></div>
@@ -24,7 +24,7 @@ export default function Contact(){
     </section>
     <section className="section soft"><div className="container contact-map-grid">
       <MapLoad/>
-      <div className="contact-details"><h2>Find us.</h2><p className="intro">{business.address}</p><figure className="maps-photo"><Image src="/media/maps-exterior.webp" width={202} height={270} alt="Resort restaurant exterior illuminated in blue at night" unoptimized/><figcaption><a href={business.maps} target="_blank" rel="noreferrer">Resort exterior · Owner photo on Google Maps <ArrowUpRight size={14}/></a></figcaption></figure><div className="section-action"><Button href={business.directions}>Open directions in Maps</Button></div></div>
+      <div className="contact-details"><h2>Location</h2><p className="intro">{business.address}</p><figure className="maps-photo"><Image src="/media/maps-exterior.webp" width={202} height={270} alt="Resort restaurant exterior illuminated in blue at night" unoptimized/><figcaption><a href={business.maps} target="_blank" rel="noreferrer">Resort exterior · Owner photo on Google Maps <ArrowUpRight size={14}/></a></figcaption></figure><div className="section-action"><Button href={business.directions}>Open directions in Maps</Button></div></div>
     </div></section>
     <ClosingCTA/>
   </>

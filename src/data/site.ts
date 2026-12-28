@@ -37,14 +37,14 @@ export type Photo = typeof photos[number];
 export type PhotoId=Photo["id"];
 export function photo(id:PhotoId):Photo { return photos.find(p=>p.id===id)!; }
 export const reels = [
-  {title:"From the machan",description:"A wildlife sighting shared by the resort from its observation tower.",url:"https://www.facebook.com/reel/1629845048093385/",photo:"hero" as PhotoId},
-  {title:"National park safari",description:"A glimpse of the wildlife and landscape on safari.",url:"https://www.facebook.com/reel/2187358701714457/",photo:"rhino" as PhotoId},
-  {title:"Campfire evenings",description:"A look at an evening gathering at the resort.",url:"https://www.facebook.com/reel/2684362521992692/",photo:"machan-night" as PhotoId},
-  {title:"Outdoor at Rhino Spot",description:"A short look at the resort's outdoor space.",url:"https://www.facebook.com/reel/1880294806432938/",photo:"property" as PhotoId},
+  {title:"From the machan",description:"A tiger sighting filmed from the resort’s observation tower.",url:"https://www.facebook.com/reel/1629845048093385/",photo:"hero" as PhotoId},
+  {title:"National park safari",description:"Footage from the national park safari.",url:"https://www.facebook.com/reel/2187358701714457/",photo:"rhino" as PhotoId},
+  {title:"Campfire evenings",description:"An evening campfire at the resort.",url:"https://www.facebook.com/reel/2684362521992692/",photo:"machan-night" as PhotoId},
+  {title:"Outdoor at Rhino Spot",description:"A view of the resort grounds.",url:"https://www.facebook.com/reel/1880294806432938/",photo:"property" as PhotoId},
 ];
 export const pillars = [
-  {title:"Stay",description:"Take time to unwind in our lodge and villa accommodation.",href:"/stay",image:"room-twin" as PhotoId},
-  {title:"Explore",description:"Discover the landscape, machan towers and national park safari.",href:"/experiences",image:"rhino" as PhotoId},
-  {title:"Dine",description:"Share local flavors in our restaurant and outdoor dining areas.",href:"/dining",image:"local-meal" as PhotoId},
-  {title:"Celebrate",description:"Bring friends and family together for special occasions.",href:"/events",image:"celebration" as PhotoId},
+  {title:"Lodge & villas",description:"Guest rooms and direct enquiries for your stay.",href:"/stay",image:"room-twin" as PhotoId,action:"View rooms"},
+  {title:"Machan & safari",description:"Observation towers, wildlife and jungle safari enquiries.",href:"/experiences",image:"rhino" as PhotoId,action:"Explore experiences"},
+  {title:"Restaurant & bar",description:"Nepali meals, drinks and outdoor dining.",href:"/dining",image:"local-meal" as PhotoId,action:"View dining"},
+  {title:"Events & groups",description:"Family gatherings, private parties and group meals.",href:"/events",image:"celebration" as PhotoId,action:"Plan a gathering"},
 ];
