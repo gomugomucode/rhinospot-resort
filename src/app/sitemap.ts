@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(path),
     ...(path !== "/privacy-policy" ? {
       images: (path === "/gallery" ? photos.map(p => p.id) : [pageSeo[path].image])
-        .map(id => absoluteUrl(`/media/${id}.webp`)).concat(path === "/contact" ? [absoluteUrl("/media/maps-exterior.webp")] : []),
+        .map(id => absoluteUrl(`/media/${id}.webp`)),
     } : {}),
   }));
 }

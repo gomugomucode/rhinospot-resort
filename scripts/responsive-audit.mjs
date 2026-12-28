@@ -47,6 +47,15 @@ async function auditRoute(page,path,viewport){
   const response=await page.goto(origin+path,{waitUntil:"load",timeout:30000});
   assert.equal(response?.status(),200);
   await page.evaluate(()=>document.fonts.ready);
+  if(process.env.AUDIT_PRODUCTION==="1"){
+    assert.ok(!response.headers()["x-robots-tag"]?.includes("noindex"), "Unexpected noindex header");
+    assert.ok(!(await page.locator("meta[name=robots]").getAttribute("content"))?.includes("noindex"),"Unexpected robots noindex");
+    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), new URL(path,origin).href);
+    assert.ok((await page.locator("meta[name=description]").getAttribute("content")).length > 40);
+    assert.match(await page.title(),/Rhino Spot Resort/i);
+    const schemas=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)));
+    assert.ok(schemas.some(s=>s.url===new URL(path,origin).href&&s.about?.["@id"]?.endsWith("#resort")),"Missing per-page SEO schema");
+  }
   assert.equal(await page.locator("main h1").count(),1);
   await loadAllImages(page);
   await assertNoOverflow(page);
@@ -80,6 +89,24 @@ async function auditRoute(page,path,viewport){
   }
   if([390,768,1440].includes(viewport.width))await page.screenshot({path:output+"/"+fileName(path,viewport.width)+".png",animations:"disabled"});
   if(path==="/"&&[390,1440].includes(viewport.width))await page.screenshot({path:output+"/home-full-"+viewport.width+".png",fullPage:true,animations:"disabled"});
+  if(path==="/"&&viewport.width===390){
+    const form=page.locator(".quick-booking");
+    await form.getByRole("button",{name:"Enquire on WhatsApp"}).click();
+    await form.locator(".field-error").first().waitFor();
+    assert.equal(await form.locator(".field-error").count(),2);
+    await form.locator("[name=checkIn]").fill("2099-04-10");
+    await form.locator("[name=checkOut]").fill("2099-04-10");
+    await form.getByRole("button",{name:"Enquire on WhatsApp"}).click();
+    await form.getByText("Check-out must be after check-in").waitFor();
+    await form.locator("[name=checkOut]").fill("2099-04-12");
+    await form.locator("[name=adults]").selectOption("3");
+    await form.locator("[name=children]").selectOption("1");
+    await page.route("https://wa.me/**",route=>route.fulfill({status:200,contentType:"text/plain",body:"WhatsApp redirect intercepted."}));
+    const [request]=await Promise.all([page.waitForRequest("https://wa.me/**"),form.getByRole("button",{name:"Enquire on WhatsApp"}).click()]);
+    const url=new URL(request.url());
+    assert.equal(url.pathname,"/9779845716181");
+    assert.equal(url.searchParams.get("text"),"Hello Rhino Spot Resort! I would like to enquire about a stay.\nCheck-in: 2099-04-10\nCheck-out: 2099-04-12\nAdults: 3\nChildren: 1\nPlease confirm availability and rates. Thank you!");
+  }
   if(path==="/gallery"){
     await page.locator(".gallery-tile").first().click();
     await page.locator("dialog[open]").waitFor();
@@ -134,6 +161,15 @@ async function auditRoute(page,path,viewport){
 }
 try{
   await waitForServer();
+  if(process.env.AUDIT_PRODUCTION==="1"){
+    const robots=await (await fetch(origin+"/robots.txt")).text();
+    assert.match(robots,/Allow: \/\r?\n/);
+    assert.ok(robots.includes(origin+"/sitemap.xml"));
+    const sitemap=await (await fetch(origin+"/sitemap.xml")).text();
+    for(const path of [...routes,"/privacy-policy"])assert.ok(sitemap.includes("<loc>"+new URL(path,origin).href+"</loc>"),"Missing sitemap path "+path);
+    assert.equal((sitemap.match(/<loc>/g)||[]).length,11);
+    console.log("Production robots.txt and sitemap valid (11 URLs)");
+  }
   browser=await chromium.launch();
   for(const viewport of viewports){
     const context=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:viewport.width<=1100,isMobile:viewport.width<=1100});

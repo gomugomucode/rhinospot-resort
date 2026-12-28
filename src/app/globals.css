@@ -4,7 +4,7 @@
   --logo-navy:#0c092c;--logo-gold:#fdb405;--logo-leaf:#30810f;--logo-teal:#19a395;--logo-orange:#fa4f05;--logo-maroon:#6f1c23;
   /* Deeper green and teal variants for legible small type and white text. */
   --forest:#245f2d;--dark:var(--logo-navy);--moss:#245f2d;--ivory:#f2f6ef;--paper:#ffffff;--sand:var(--logo-gold);--clay:var(--logo-maroon);
-  --ink:#17162e;--muted:#4e5553;--line:#d6ded5;--serif:"Manrope",Arial,sans-serif;--sans:"Manrope",Arial,sans-serif;
+  --ink:#17162e;--muted:#4e5553;--line:#d6ded5;--serif:var(--font-manrope),Arial,sans-serif;--sans:var(--font-manrope),Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}

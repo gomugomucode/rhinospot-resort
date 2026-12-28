@@ -1,7 +1,6 @@
 import { z } from "zod";
-export function localDate(d=new Date()):string {
-  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kathmandu",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
-}
+import { localDate } from "./dates.ts";
+export { localDate } from "./dates.ts";
 export function isDate(value:string):boolean {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const d=new Date(value+"T00:00:00Z");
